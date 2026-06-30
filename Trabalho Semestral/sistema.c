@@ -31,6 +31,10 @@ void exibir_menu(void);
 int obter_inteiro(int *valor);
 int obter_longo(long int *valor);
 int obter_texto(char *buffer, int tamanho);
+int obter_idx_turma(int *idx);
+int obter_idx_disciplina(int idx_turma, int *idx);
+char *duplicar_string(const char *src);
+void liberar_disciplina(t_disciplina *d);
 int buscar_turma(int numero);
 int buscar_disciplina(int idx_turma, int codigo);
 int buscar_aluno(int idx_turma, int idx_disciplina, int matricula);
@@ -160,7 +164,7 @@ int buscar_aluno(int idx_turma, int idx_disciplina, int matricula) {
 	return (-1);
 }
 
-static int obter_idx_turma(int *idx) {
+int obter_idx_turma(int *idx) {
 	int numero;
 	printf("Informe o numero da turma: ");
 	if (!obter_inteiro(&numero))
@@ -173,7 +177,7 @@ static int obter_idx_turma(int *idx) {
 	return (1);
 }
 
-static int obter_idx_disciplina(int idx_turma, int *idx) {
+int obter_idx_disciplina(int idx_turma, int *idx) {
 	int codigo;
 	printf("Informe o codigo da disciplina: ");
 	if (!obter_inteiro(&codigo))
@@ -186,7 +190,7 @@ static int obter_idx_disciplina(int idx_turma, int *idx) {
 	return (1);
 }
 
-static char *duplicar_string(const char *src) {
+char *duplicar_string(const char *src) {
 	char *dst = (char *) malloc((strlen(src) + 1) * sizeof(char));
 	strcpy(dst, src);
 	return (dst);
@@ -290,7 +294,7 @@ void inserir_aluno(void) {
 	salvar_dados();
 }
 
-static void liberar_disciplina(t_disciplina *d) {
+void liberar_disciplina(t_disciplina *d) {
 	int k;
 	for (k = 0; k < d->qtd_alunos; ++k)
 		free(d->alunos[k].nome);
