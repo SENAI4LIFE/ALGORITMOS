@@ -5,7 +5,7 @@
 struct aluno {
 	int matricula;
 	char *nome;
-	long int telefone;
+	long long int telefone;
 };
 typedef struct aluno t_aluno;
 
@@ -194,7 +194,7 @@ void inserir_disciplina(void) {
 
 void inserir_aluno(void) {
 	int idx_turma, numero_turma, idx_disc, codigo_disc, matricula, idx_aluno;
-	long int telefone;
+	long long int telefone;
 	char buffer[100];
 	t_disciplina *d;
 	t_aluno *tmp;
@@ -222,7 +222,7 @@ void inserir_aluno(void) {
 	printf("Informe o nome do aluno: ");
 	scanf(" %[^\n]", buffer);
 	printf("Informe o telefone do aluno: ");
-	scanf("%ld", &telefone);
+	scanf("%lld", &telefone);
 	d = &turmas[idx_turma].disciplinas[idx_disc];
 	tmp = (t_aluno *) realloc(d->alunos, (d->qtd_alunos + 1) * sizeof(t_aluno));
 	if (tmp == NULL) {
@@ -398,7 +398,7 @@ void listar_alunos(void) {
 	}
 	printf("\n--- Alunos da Disciplina %s ---\n", d->nome);
 	for (i = 0; i < d->qtd_alunos; ++i)
-		printf("Matricula: %d | Nome: %s | Telefone: %ld\n",
+		printf("Matricula: %d | Nome: %s | Telefone: %lld\n",
 			d->alunos[i].matricula, d->alunos[i].nome, d->alunos[i].telefone);
 }
 
@@ -417,7 +417,7 @@ void salvar_dados(void) {
 			d = &turmas[i].disciplinas[j];
 			fprintf(arquivo, "%d %d\n%s\n", d->codigo, d->qtd_alunos, d->nome);
 			for (k = 0; k < d->qtd_alunos; ++k)
-				fprintf(arquivo, "%d %ld\n%s\n",
+				fprintf(arquivo, "%d %lld\n%s\n",
 					d->alunos[k].matricula, d->alunos[k].telefone, d->alunos[k].nome);
 		}
 	}
@@ -456,7 +456,7 @@ void carregar_dados(void) {
 			}
 			d->alunos = (t_aluno *) malloc(d->qtd_alunos * sizeof(t_aluno));
 			for (k = 0; k < d->qtd_alunos; ++k) {
-				fscanf(arquivo, "%d %ld", &d->alunos[k].matricula, &d->alunos[k].telefone);
+				fscanf(arquivo, "%d %lld", &d->alunos[k].matricula, &d->alunos[k].telefone);
 				fgetc(arquivo);
 				fgets(buffer, sizeof(buffer), arquivo);
 				buffer[strcspn(buffer, "\n")] = '\0';
